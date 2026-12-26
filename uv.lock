@@ -167,7 +167,7 @@ wheels = [
 
 [[package]]
 name = "treepoem"
-version = "3.29.0"
+version = "3.30.0"
 source = { editable = "." }
 dependencies = [
     { name = "pillow" },
