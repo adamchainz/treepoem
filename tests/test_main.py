@@ -13,7 +13,7 @@ def test_help(monkeypatch, capsys):
         main()
     assert excinfo.value.code == 0
     out, err = capsys.readouterr()
-    assert "Supported barcode types are: auspost," in out
+    assert "Supported barcode types are: anker," in out
     assert err == ""
 
 
