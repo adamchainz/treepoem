@@ -7,6 +7,10 @@ Unreleased
 
 * Drop Python 3.10 support.
 
+* Upgrade vendored BWIPP to its 2026-12-18 release.
+  This version adds 18 barcode types: ``anker``, ``aztecmesas``, ``cepnet``, ``codablocka``, ``code93i``, ``datastrip``, ``dpd``, ``dxfilmedge``, ``epcqrcode``, ``gridmatrix``, ``koreapost``, ``logmars``, ``mailmark4state``, ``postbar``, ``ppncode``, ``upsmaxicode``, ``upus10``, ``vin``.
+  You can read its changelog in the `treepoem repo <https://github.com/adamchainz/treepoem/blob/main/src/treepoem/postscriptbarcode/CHANGES>`__.
+
 3.29.0 (2026-09-29)
 -------------------
 
