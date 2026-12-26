@@ -1,3 +1,231 @@
+2026-12-18
+
+* The performance of the renderers was improved.
+* The renderers were fixed to place aligned text of a rotated or skewed symbol as for an upright one.
+* The matrix renderer was fixed to restore the graphics state when a bitmap exceeds the implementation limits.
+* The performance of the QR Code, Data Matrix, Code One, PDF417, MicroPDF417, EAN-13 Composite, EAN-8 Composite, UPC-A Composite, UPC-E Composite and Ultracode encoders was improved.
+* The Han Xin Code encoder was enhanced with support for ECIs.
+* The EMV QR Code encoder was removed since the standard is not followed in practice.
+* The GS1 AI linter was fixed to accept AI (8030) data with RFC 4648 padding, and to refuse data that is not a canonical base64url encoding.
+* The DotCode encoder was fixed to encode a Structured Append position and total that are both 9 or less as two single characters, rather than as a pair of digits.
+
+
+2026-10-26
+
+* The encoders were fixed to leave nothing on the stack when an option is given a value of the wrong type.
+* Option passing was improved.
+* The performance of most encoders, and of GS1 data processing, input parsing and the Reed-Solomon caches, was improved by sizing their working dictionaries for the entries that they hold.
+* The Data Matrix encoder was fixed to make Reader Programming the first codeword, which a latch to C40 could precede.
+* The GS1 encoders were fixed to refuse bracketed AI data that ends with an opening parenthesis, which was dropped.
+* The Ultracode encoder was fixed to count data positions without ECIs, which let FNC1 in second data position through after a leading ECI and misreported FNC1 in first position after one.
+* The DotCode encoder was fixed to keep symbols within its limits of 200 rows and 200 columns, which automatic sizing and fixed rows or columns exceeded, holding a dimension at its limit where the data fits and refusing the data otherwise.
+* The DotCode encoder was enhanced with the dotcode.maxrows and dotcode.maxcols global context settings, which change the limits on the rows and columns of a symbol.
+* The 2D and stacked encoders were enhanced to report their choices of version, error correction level, mask, columns, rows, format, layers and mode, and the composite encoders their choices of ccversion and cccolumns, in the report dictionary, as the values of the options that select them.
+* The Data Matrix encoder was enhanced with the iso144 option, which places the error correction codewords of 144x144 symbols in the order of the ISO/IEC standard.
+* The Data Matrix, Code 128, Code 16K, Codablock F, Code One, DotCode, Ultracode and PosiCode encoders were enhanced with the readerinit option, which marks the symbol for programming the reader, and the Data Matrix, Ultracode, PDF417 and MicroPDF417 encoders accept it with raw codewords.
+
+
+2026-10-25
+
+* Support for Aztec Mesas was added, attached to Code 128, Code 39, Code 93, Code 93i, Interleaved 2 of 5, EAN-13 and UPC-A host symbols.
+* The Code 128 encoder was fixed to refuse empty raw data.
+
+
+2026-10-24
+
+* The Ultracode encoder was fixed to refuse the link1 option without raw codewords, which produced symbols that signalled a Symbol Control Region that was absent.
+* The Ultracode encoder was enhanced with the adctype option, which links the symbol to an Associated Data Carrier.
+* The Ultracode encoder was enhanced with the rows and columns options, which specify the symbol size.
+* The Ultracode encoder was changed to raise the error correction level to fill the symbol, unless the new fixedeclevel option is given.
+* The Code 128, Interleaved 2 of 5, Aztec Code, Code 16K and Code 49 encoders, and the encoders based on them, were changed to state their quiet zones in the structure that they return.
+* The Codablock F encoder was fixed to provide its 10X quiet zones to the left and right of the symbol, which widens the background and the border when they are drawn.
+* The renderers were enhanced to record in the report the factors by which grid-fitting rescales the physical dimensions, as gridscale.
+
+
+2026-10-23
+
+* The HIBC encoders were enhanced to check that the data has the structure of the HIBC Supplier Labeling Standard or the HIBC Provider Applications Standard, unless the new dontlint option is given.
+* The HIBC encoders were changed to raise the shared errors bwipp.HIBCbadCharacter and bwipp.HIBCbadCheckDigit in place of their own.
+* The Ultracode encoder was enhanced to choose the shortest encodation, compacting digits in Numeric Submode and text in C43 groups, which makes most symbols smaller.
+* The Ultracode encoder was changed to use the Start Characters of ISO/IEC CD 25449, [256] for ISO/IEC 8859-1 data and [273] for GS1 data, in place of [257], except in legacy revision 1.
+* The Ultracode encoder was enhanced to encode ECIs.
+* The Ultracode encoder was enhanced to compress ISO/IEC 15434 Format 06 messages with the Insert 06 Macro.
+* The start option of the Ultracode encoder was restricted to raw codewords and legacy revision 1.
+* The Ultracode encoder was changed to refuse ECIs with FNC1 in first position, and FNC1 in second position, which readers do not transmit faithfully.
+
+
+2026-10-22
+
+* Support for Code 93i was added.
+
+
+2026-10-21
+
+* The QR Code encoder was fixed to choose the mask by evaluating the complete symbol, including its format and version information, as the specification requires, which changes the mask of some symbols.
+* The Code 128 encoder was fixed to encode the extended ASCII digits (byte values 176 to 185), which it could encode in code set C, losing their extended value.
+* The Code 128 encoder was enhanced to always choose a shortest encodation, resolving ties in a fixed order of preference, which changes some symbols, including GS1-128 and other symbols based on Code 128.
+* The suppressc and unlatchextbeforec options of the Code 128 encoder were made to apply without the newencoder option, which was removed.
+* The GS1 Composite encoders were fixed to encode an X that follows the leading digits of AI (90), which readers decoded as a W.
+* The GS1 Composite encoders were enhanced to encode a W that follows the leading digits of AI (90) in the shorter form, which can make symbols smaller.
+* The GS1 DataBar Limited Composite encoder was fixed to make the four leftmost modules of the separator pattern light, rather than three.
+* The GS1 DataBar Expanded Stacked Composite encoder was fixed to align the 2D component with the first symbol character of the linear component when it has other than four segments.
+* The GS1-128 Composite encoder was fixed to give CC-C components with just over 40, 160 or 320 data codewords the recommended minimum error correction level.
+* The GS1-128 Composite encoder was fixed to make CC-C components of automatic width narrower than four times their height, counting the start, stop and row indicator columns.
+* The GS1 DataBar Limited Composite encoder was fixed to leave a quiet zone to the left of a CC-B component.
+* The composite encoders other than GS1-128 Composite were fixed to refuse ccversion=c, which built a CC-C component that the specification does not permit.
+* The GS1 DataBar Expanded Composite encoder was fixed to raise an error for ccversion=c, which caused a PostScript error.
+* The GS1 DataBar Omnidirectional, Truncated and Limited Composite and GS1-128 Composite encoders were fixed to centre the human readable text on the linear component, from which it could be offset.
+* The GS1 DataBar and GS1-128 Composite encoders were fixed to make the linear component no shorter than the linear symbol, which a specification height could lose up to a module from.
+* The Rectangular Micro QR Code encoder was enhanced to select the smallest symbol that holds the data when no version is given, and the narrowest symbol of a given height with version=R7 to version=R17.
+* The Code One encoder was enhanced to select the smallest S-type or T-type symbol that holds the data with version=S or version=T.
+* The Code One encoder was enhanced to encode a final character in ASCII in the last codeword after Decimal data, which can make symbols smaller.
+* The DotCode encoder was fixed to evaluate the masks of large symbols without exceeding the operand stack limit of some interpreters.
+* The DotCode and GS1 DotCode encoders were fixed to accept input up to the capacity of the largest symbol, which they refused beyond 2000 characters.
+* The Telepen and Telepen Numeric encoders were enhanced with an aimstartstop option for the AIM start and stop characters that mark compressed numeric data, with which DLE in Telepen data switches to compressed numeric.
+* The PDF417 and MicroPDF417 encoders were enhanced to encode a short run of text in Text Compaction where that needs no further latch, which can make symbols smaller.
+* The Australia Post encoder was enhanced to encode the Null Customer Barcode, FCC 00, at the shortest length that holds the customer information.
+* The Code 11 encoder was amended to use two check digits for data of any length with includecheck or validatecheck, as the symbology is designed to use, which changes symbols of fewer than 10 characters that previously had one.
+* The Code 11 encoder was enhanced with a numcheckdigits option, which selects one check digit for data of up to 10 characters.
+
+
+2026-10-20
+
+* Support for Stacked PosiCode was added to the PosiCode encoder.
+* The PosiCode encoder was fixed to encode digits at the widths of the specification, which readers following the reference decode algorithm rejected.
+* The PosiCode encoder was fixed to encode the start character of PosiCode A at the widths of the specification.
+* The Han Xin Code encoder was enhanced to choose the shortest encodation among its numeric, text, binary byte and Chinese character modes, making symbols smaller.
+* The Grid Matrix encoder was improved to use less memory for large symbols.
+
+
+2026-10-19
+
+* The Codablock A encoder was fixed to run the start and stop characters through the row separators, which interrupted them.
+* The Codablock A encoder was fixed to extend the top and bottom row separators across the start and stop characters.
+* The quiet zones of the Mailmark 4-state, PostBar, CEPNet, DPD, LOGMARS, Codablock A, PPN-Code and DX Film Edge encoders, and of the patch codes of the symbol encoder, were set to those of their specifications.
+
+
+2026-10-18
+
+* Kodak patch codes were added to the symbol encoder.
+* Support for the Royal Mail Mailmark 4-state barcodes C and L was added.
+* Support for EPC QR Code (GiroCode) was added, with validation of the SEPA credit transfer data.
+* Support for UPU S10 postal item identifiers was added.
+* Support for DPD parcel label barcodes was added.
+* Support for Vehicle Identification Number (VIN) barcodes was added.
+* Support for the Brazilian CEPNet postal barcode was added.
+* Support for the IFA PPN-Code for pharmaceutical packs was added.
+* Support for Anker Code, a variant of Plessey, was added.
+* Support for the Codablock A symbology was added.
+* Support for the Canada Post PostBar 4-state barcodes C10, D22, G12 and S21 was added.
+* Support for the DX Film Edge barcode was added.
+* Support for LOGMARS was added.
+* Support for the EMV merchant-presented QR Code for payments was added, with validation of the payment data.
+* Support for UPS MaxiCode was added, with validation of the UPS message.
+* Support for the Korea Post customer barcode was added.
+* The USPS Intelligent Mail encoder was fixed to render at the specified width under strictspec.
+* The USPS Intelligent Mail encoder was fixed to derive bar heights in proportion to the bar width under propspec.
+* The strictspec option was fixed to refuse, and loosespec to fall back from, an X-dimension of zero, which raised a PostScript error.
+* The strictspec option was fixed to refuse, and loosespec to fall back from, a negative X-dimension, which drew the symbol reflected through its origin.
+* The linear encoders were fixed to leave the stack clean when propspec refuses an hnom without a nominal X-dimension.
+* The renderers were fixed to leave the stack clean when the background, border or bearer bar color is invalid.
+* The matrix renderer was fixed to refuse a colormap that is not a dictionary, which raised a PostScript error.
+* The Ultracode encoder was fixed to refuse a start character or link1 flag out of range, which raised a PostScript error.
+* The PosiCode encoder was fixed to refuse an unknown encoding, which raised a PostScript error.
+* The Aztec Code encoder was fixed to refuse raw data other than the bits 0 and 1, which raised a PostScript error that disrupted later symbols.
+* The Aztec Code encoder was fixed to refuse raw data of digits other than 0 and 1, which was encoded wrongly.
+* The GS1 encoders were fixed to leave the stack clean when the parse option refuses an invalid ordinal in an AI value.
+* The GS1 DataBar Expanded encoders and the Composite Components were fixed to refuse characters that they cannot encode when dontlint is given, which raised a PostScript error.
+* The GS1 encoders were fixed to refuse bracketed data without AIs, which produced a symbol without data.
+* The GS1 DataBar Expanded encoders were fixed to refuse bracketed data without AIs, which raised a PostScript error.
+* The GS1 DataBar Expanded encoders were fixed to refuse data that needs more than 21 data characters, which raised a PostScript error.
+* The GS1 DataBar Expanded Stacked Composite encoder was fixed to refuse a composite component wider than the rows, which raised a PostScript error.
+* The Swiss QR Code encoder was fixed to restore the graphics state when rendering raises an error, which disrupted later symbols.
+* The MSI Plessey encoder was fixed to calculate the mod10 check digit of long data, which raised a PostScript error.
+* The Datastrip 2D encoder was changed to render the quiet zone as a border, which excludes it from the modules and dimensions of the symbol.
+* The Swiss QR Code, Royal Mail Mailmark, GS1 Digital Link QR Code and GS1 Digital Link Data Matrix encoders were fixed to ignore the parsefnc option, which altered data containing a caret.
+* The Swiss QR Code, Royal Mail Mailmark, GS1 Digital Link QR Code and GS1 Digital Link Data Matrix encoders were fixed to ignore the parsefnc option, which refused data containing a caret.
+
+
+2026-10-17
+
+* Support for the Grid Matrix symbology was added.
+* Support for the Datastrip 2D symbology was added.
+
+
+2026-10-16
+
+* Support for reader initialisation was added to the PDF417 and MicroPDF417 encoders via a new readerinit option.
+* Support for FNC1 in second position was added to the Code 128, Code 16K, Code 49, PosiCode, Data Matrix, Aztec Code, Code One, DotCode, QR Code, Rectangular Micro QR Code and MicroPDF417 encoders, declared with ^FNC@ followed by an AIM application indicator of one letter or two digits.
+* The QR Code, Data Matrix, Aztec Code, DotCode and Code One encoders were changed to refuse ECIs with FNC1 in first position, which denotes GS1 AI syntax.
+* The QR Code encoder, including GS1 QR Code, was fixed in FNC1 mode so that a % encoded in byte mode is no longer doubled.
+* The QR Code encoder was fixed in FNC1 mode so that an FNC1 followed by % or another FNC1 is no longer misread.
+* The Code 49 encoder was fixed to encode a numeric run of one more than a multiple of five digits that follows other data, which raised an error.
+
+
+2026-10-15
+
+* Support for Structured Append was added to the QR Code, Data Matrix, PDF417, MicroPDF417, Aztec Code, DotCode, Code One and Ultracode encoders via new sampos, samtotal, samid and samparity options.
+* The Code 16K, Code 49 and MaxiCode encoders were amended to accept sampos and samtotal as alternatives to sam.
+* The validatecheck option was added to the Interleaved 2 of 5, Code 93 and MSI encoders.
+* The QR Code encoder was amended to report the Structured Append parity of its message, and the Code 93 encoder to report the check characters that it adds.
+* The ITF-14 encoder was fixed so that includecheck no longer adds a further check digit.
+* The Two-track Pharmacode encoder was changed to take the height option in inches, like the other encoders, rather than millimetres.
+* The Two-track Pharmacode encoder was fixed to honour hdim under strictspec.
+* The Swiss QR Code encoder was amended to always use error correction level M, as required by the Swiss Implementation Guidelines, and to refuse any other eclevel.
+* The MaxiCode encoder was fixed to accept an empty secondary message in modes 2 and 3.
+* The spacing of the FIM B symbol was fixed.
+* The GS1 DataBar Expanded encoder was fixed to validate barxmult only for the expandedstacked format.
+* The QR Code encoder was fixed to accept FNC1 in first position following ECIs, and to raise a proper error for FNC1 following data.
+* The EAN/UPC light margin indicators were fixed so that their ink, rather than the centre of their stroke, meets the edge of the quiet zone, regardless of the caller's line join and miter limit.
+
+
+2026-10-14
+
+* The report dictionary was amended to also receive the message of the error that loosespec suppressed.
+
+
+2026-10-13
+
+* The gridfit option was fixed so that a griddpi equal to the device resolution gives the same output as leaving it unset.
+
+
+2026-10-12
+
+* The gridfit option was fixed to align to the griddpi pixel grid when it differs from the device resolution.
+* The renderers were amended so that a background without a border or bearer bars covers the whole quiet zone.
+
+
+2026-10-11
+
+* Check digit errors were amended to give the expected and the provided check digit.
+* The report dictionary was amended to receive the check characters that an encoder adds on the user's behalf.
+
+
+2026-10-10
+
+* The report dictionary was amended to receive the bar height that the specification calls for.
+* The mag option was fixed to also scale the bar height of wrapper and composite symbols under strictspec.
+* The SSCC-18 and EAN-14 encoders were amended to use the GS1-128 Application Specification Tables.
+
+
+2026-10-09
+
+* The width and height options of matrix symbols were amended to behave as for linear symbols under strictspec and loosespec.
+* Support for reporting the rendered physical dimensions via a caller-provided uk.co.terryburton.bwipp.report dictionary was added.
+
+
+2026-10-08
+
+* The GS1 Application Specification Table profiles were reconciled with Release 26.0 of the GS1 General Specifications.
+* The gs1.sst2 profile for EAN-8 and the gs1.sst1, gs1.sst1.dl and gs1.sst8 profiles for GS1 QR Code were removed, since the GS1 General Specifications do not define them.
+* Each AST profile was added to the encoder metadata.
+
+
+2026-10-03
+
+* Wrapper encoders were fixed to validate spec options and apply the global spec defaults.
+
+
 2026-09-28
 
 * The metadata for MaxiCode was fixed.
@@ -5,25 +233,21 @@
 
 2026-09-17
 
-* The performance of the Aztec Code, PDF417, MicroPDF417, QR Code, Data Matrix, Han Xin Code, MaxiCode, Code One and Ultracode encoders was improved by multiplying the Reed-Solomon generator polynomial coefficients as sums of logarithms, which most benefits large Aztec Code symbols and PDF417 symbols with high error correction levels.
-* Fixed the Aztec Code encoder failing with a rangecheck error for data whose bit stuffing adds more codewords than the selected symbol holds.
-* Fixed the Aztec Code encoder producing symbols with fewer error correction codewords than the eclevel requires for data whose bit stuffing adds codewords.
-* Fixed the Aztec Code encoder producing compact symbols with more than 64 data codewords, whose mode message misstates the symbol size.
+* The performance of Reed-Solomon error correction was improved for the Aztec Code, PDF417, MicroPDF417, QR Code, Data Matrix, Han Xin Code, MaxiCode, Code One and Ultracode encoders.
+* The Aztec Code encoder was fixed to account for bit stuffing when selecting the symbol size, and to limit compact symbols to 64 data codewords.
 
 
 2026-09-16
 
-* The MaxiCode renderer now draws hexagons at their specified size, applies inkspread as for other symbologies, and renders pixel-exact symbols under gridfit; strictspec now rejects symbols outside the permitted size.
-* Dotty symbols, including DotCode, now render uniform round dots under gridfit that keep diagonal neighbours apart and apply inkspread.
+* The MaxiCode renderer was reworked to draw hexagons at their specified size, to apply inkspread as for other symbologies, and to render pixel-exact symbols under gridfit.
+* The matrix renderer was amended to draw dotty symbols with uniform round dots under gridfit.
 
 
 2026-09-06
 
-* The Data Matrix encoder was fixed to always emit the Macro 05/06 codeword in the first position.
-* The performance of the QR Code encoder was improved for data that mixes character classes, such as mixed-case text and URLs, by materialising each mode segment once when the mode changes rather than extending it character by character.
-* The Data Matrix encoder's encodation mode selection now accumulates its look-ahead scores in exact integer arithmetic so that the chosen encodation no longer depends on the precision of the interpreter's real number arithmetic.
-* Fixed the Data Matrix encoder emitting an empty Base 256 segment when the encodation look-ahead reverses immediately after latching, which produced symbols whose remaining codewords a reader would misinterpret as Base 256 data.
-* The DotCode encoder now determines the symbol size for a requested aspect ratio using exact integer arithmetic so that the symbol shape no longer depends on the precision of the interpreter's real number arithmetic.
+* The Data Matrix encoder was fixed to always emit the Macro 05/06 codeword in the first position, and to never emit an empty Base 256 segment.
+* The Data Matrix and DotCode encoders were amended so that their output does not depend on the precision of real number arithmetic.
+* The performance of the QR Code encoder was improved for data that mixes character classes.
 
 
 2026-07-06
